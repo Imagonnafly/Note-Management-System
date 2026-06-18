@@ -14,7 +14,7 @@ export default function App() {
 
   const fetchNotes = async () => {
     try {
-      const res = await axios.get('http://localhost:5000/api/notes');
+      const res = await axios.get('https://notes-backend-yrve.onrender.com/api/notes');
       setNotes(res.data);
     } catch (err) {
       console.error("Error communicating with API:", err);
@@ -29,10 +29,10 @@ export default function App() {
 
     try {
       if (editingId) {
-        await axios.put(`http://localhost:5000/api/notes/${editingId}`, { title, content, category });
+        await axios.put(`https://notes-backend-yrve.onrender.com/api/notes/${editingId}`, { title, content, category });
         setEditingId(null);
       } else {
-        await axios.post('http://localhost:5000/api/notes', { title, content, category });
+        await axios.post('https://notes-backend-yrve.onrender.com/api/notes', { title, content, category });
       }
       setTitle(''); setContent(''); setCategory('General');
       fetchNotes();
@@ -53,7 +53,7 @@ export default function App() {
     e.stopPropagation();
     if (confirm("Are you sure you want to delete this note?")) {
       try {
-        await axios.delete(`http://localhost:5000/api/notes/${id}`);
+        await axios.delete(`https://notes-backend-yrve.onrender.com/api/notes/${id}`);
         if (viewingNote && viewingNote.id === id) setViewingNote(null);
         fetchNotes();
       } catch (err) {
